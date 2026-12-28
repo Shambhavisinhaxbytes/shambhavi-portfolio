@@ -1,35 +1,145 @@
-# Portfolio (stage 1: API)
-1. Create a free MongoDB Atlas cluster and a Cloudinary account.
-2. In Cloudinary, Settings > Security, allow delivery of PDF files.
-3. `cd server && npm install`, copy `.env.example` to `.env`, fill it in.
-4. `npm run create-admin`, then remove ADMIN_PASSWORD from `.env`.
-5. `npm start`
+# Shambhavi Sinha | Personal Portfolio
 
-## API
-- GET /api/public: published content
-- POST /api/auth/login {email, password}
-- Login required: GET /api/admin/me, POST /api/admin/logout, GET|PUT /api/admin/profile
-- GET|POST /api/admin/:type, PUT|DELETE /api/admin/:type/:id, PUT /api/admin/:type/reorder {ids}
-  (:type = education, skills, projects, certificates, experience)
-- POST /api/admin/upload/:slot[/:id] (form field `file`; slot = photo, background, resume, certificate, screenshot)
-- DELETE /api/admin/projects/:id/screenshots/:shot
+A modern, dynamic and full-stack personal portfolio showcasing my skills, projects, education, experience and achievements as a **Data Analyst, Python Developer and AI/ML Enthusiast**.
 
-## Run the website locally
-Keep the API running, then in a second terminal: `cd client && npm install && npm run dev`.
-Site: http://localhost:5173  Admin: http://localhost:5173/admin/login
+🌐 **Live Portfolio:** https://shambhavi-sinha-portfolio.vercel.app/
 
-## Upload to GitHub
-Create an empty repository, then in the project folder:
-`git init && git add . && git commit -m "Portfolio" && git branch -M main && git remote add origin YOUR_REPO_URL && git push -u origin main`
-Check that no `.env` file is listed before pushing.
+---
 
-## Deploy
-1. Atlas: create a database user, allow network access for your backend (0.0.0.0/0 on free hosts, with a strong password), copy the connection string.
-2. Render: New Web Service, root `server`, build `npm install`, start `npm start`. Add MONGODB_URI, JWT_SECRET, CLOUDINARY_URL, NODE_ENV=production.
-3. Run `npm run create-admin` once on your computer with the same MONGODB_URI.
-4. Put your Render address in `client/vercel.json`, commit and push.
-5. Vercel: import the repository, root `client`, framework Vite.
-Your site is the Vercel URL; admin is that URL plus /admin/login.
+## About Me
 
-## After deploying, check
-Login and logout; add, draft, publish, unpublish, delete; reload to confirm saving; upload and open resume and certificate PDFs; open the site on a phone.
+Hi! I'm **Shambhavi Sinha**, a BCA student at Patna Women's College, Patna University, passionate about Data Analytics, Python Development, Artificial Intelligence and Machine Learning.
+
+I enjoy transforming raw data into meaningful insights and building practical technology solutions.
+
+This portfolio represents my technical skills, academic journey, projects and professional growth.
+
+## Features
+
+- **Dynamic Portfolio:** Displays profile, education, skills, experience and projects.
+- **Admin Dashboard:** Secure admin login to manage portfolio content.
+- **Project Management:** Add, edit and manage projects dynamically.
+- **Content Management:** Update profile information, skills and education.
+- **Database Integration:** MongoDB Atlas for storing portfolio data.
+- **Cloud Storage:** Cloudinary integration for media management.
+- **Resume Access:** View and download my resume.
+- **Responsive Interface:** Portfolio designed for different screen sizes.
+- **Live Deployment:** Hosted on Vercel.
+
+## Tech Stack
+
+| Category | Technologies |
+|---|---|
+| Frontend | React.js, Vite |
+| Backend | Node.js, Express.js |
+| Database | MongoDB Atlas, Mongoose |
+| Authentication | JWT, bcryptjs |
+| Cloud Storage | Cloudinary |
+| Deployment | Vercel |
+| Version Control | Git, GitHub |
+
+## Project Structure
+
+```text
+shambhavi-portfolio/
+│
+├── client/              # React + Vite frontend
+│
+├── server/              # Express backend
+│   ├── index.js
+│   ├── models.js
+│   ├── setup.js
+│   └── package.json
+│
+├── vercel.json          # Vercel deployment configuration
+│
+└── README.md
+```
+
+## Getting Started
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/Shambhavisinhaxbytes/shambhavi-portfolio.git
+```
+
+```bash
+cd shambhavi-portfolio
+```
+
+### 2. Install Dependencies
+
+Install frontend dependencies:
+
+```bash
+cd client
+npm install
+```
+
+Install backend dependencies:
+
+```bash
+cd ../server
+npm install
+```
+
+### 3. Configure Environment Variables
+
+Create a `.env` file inside the `server` directory.
+
+Add the following variables:
+
+```env
+MONGODB_URI=your_mongodb_connection_string
+ADMIN_EMAIL=your_admin_email
+ADMIN_PASSWORD=your_secure_password
+JWT_SECRET=your_jwt_secret
+CLOUDINARY_URL=your_cloudinary_url
+```
+
+**Important:** Never upload your `.env` file or expose passwords, database credentials or API secrets on GitHub.
+
+### 4. Run the Application
+
+Start the backend and frontend using the development scripts configured in their respective `package.json` files.
+
+### 5. Database Setup
+
+Configure MongoDB Atlas and run the backend setup script when initializing the database:
+
+```bash
+node setup.js
+```
+
+## Deployment
+
+The portfolio is deployed using **Vercel**.
+
+- Frontend and backend are configured through the root `vercel.json`.
+- MongoDB Atlas provides database connectivity.
+- Cloudinary handles cloud-based media storage.
+- Environment variables are configured in Vercel project settings.
+
+## Live Links
+
+- **Main Portfolio:** https://shambhavi-sinha-portfolio.vercel.app/
+- **Admin Panel:** https://shambhavi-sinha-portfolio.vercel.app/admin
+- **GitHub:** https://github.com/Shambhavisinhaxbytes
+- **LinkedIn:** https://www.linkedin.com/in/shambhavisinhass
+
+*Note: The Admin Panel is intended for authorized administration only.*
+
+## Contact
+
+**Shambhavi Sinha**
+
+- LinkedIn: [Connect with me](https://www.linkedin.com/in/shambhavisinhass)
+- GitHub: [Explore my repositories](https://github.com/Shambhavisinhaxbytes)
+- Email: shambhavisinhaxbytes@gmail.com
+
+---
+
+⭐ If you find this project interesting, feel free to explore the repository and connect with me!
+
+**Built with passion by Shambhavi Sinha.**
