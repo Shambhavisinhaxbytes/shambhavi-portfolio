@@ -11,10 +11,31 @@ import { v2 as cloudinary } from 'cloudinary';
 import { Admin, Profile, content } from './models.js';
 
 const { JWT_SECRET, MONGODB_URI, PORT = 4000, NODE_ENV } = process.env;
+
+let dbPromise;
+
+async function connectDB() {
+  if (!dbPromise) {
+    dbPromise = mongoose.connect(MONGODB_URI).catch(error => {
+      dbPromise = null;
+      throw error;
+    });
+  }
+  return dbPromise;
+}
 if (!JWT_SECRET || JWT_SECRET.length < 32) throw new Error('JWT_SECRET must be 32+ characters');
 export const app = express();
 app.set('trust proxy', 1);
 app.use(helmet(), express.json({ limit: '200kb' }), cookies());
+app.use(async (_req, _res, next) => {
+  try {
+    await connectDB();
+    next();
+  } catch (error) {
+    console.error('MongoDB connection failed:', error.message);
+    next(error);
+  }
+});
 const cookie = { httpOnly: true, sameSite: 'strict', secure: NODE_ENV === 'production', path: '/api' };
 const fail = (res, code, error) => res.status(code).json({ error });
 
@@ -124,7 +145,8 @@ app.use((e, _q, res, _n) => {
   console.error(e.message); fail(res, e.status || 500, 'Something went wrong. Try again.');
 });
 
-if (process.env.NODE_ENV !== 'test') {
-  await mongoose.connect(MONGODB_URI);
+if (!process.env.VERCEL) {
   app.listen(PORT, () => console.log('API on', PORT));
 }
+
+export default app;
